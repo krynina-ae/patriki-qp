@@ -21,11 +21,31 @@ else()
 endif()
 
 # Библиотека с алгоритмами: её используют и программа, и тесты.
-# Пока в ней только правила кодирования; остальные файлы добавит программист.
 add_library(qp_core STATIC
     src/rules.cpp
+    src/encoder.cpp
+    src/charset.cpp
+    src/charset_tables.cpp
+    src/decoder.cpp
+    src/trace.cpp
+    src/analysis.cpp
+    src/table.cpp
+    src/file_io.cpp
+    src/report.cpp
 )
 target_include_directories(qp_core PUBLIC src)
 
-# Тесты: ctest (их добавит тестировщик).
+# Консольная программа qp (qp.exe в Windows).
+add_executable(qp
+    src/main.cpp
+    src/console.cpp
+    src/cli.cpp
+    src/menu.cpp
+)
+target_link_libraries(qp PRIVATE qp_core)
+if(WIN32)
+    target_link_libraries(qp PRIVATE shell32)
+endif()
+
+# Тесты: ctest (или запуск qp_tests).
 enable_testing()
