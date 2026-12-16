@@ -1,0 +1,23 @@
+# Папки сборки
+build/
+out/
+cmake-build-*/
+
+# Файлы сред разработки
+.vs/
+.vscode/
+.idea/
+*.user
+CMakeUserPresets.json
+
+# Результаты компиляции
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+
+# Временные файлы
+__pycache__/
+.DS_Store
+Thumbs.db

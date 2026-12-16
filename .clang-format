@@ -1,0 +1,5 @@
+# Стиль кода проекта: clang-format -i src/*.cpp src/*.hpp tests/*.cpp tests/*.hpp
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4

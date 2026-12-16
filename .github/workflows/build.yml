@@ -1,0 +1,26 @@
+# Сборка и тесты при каждом push и pull request: Ubuntu (g++) и Windows (Visual Studio).
+name: Сборка и тесты
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Настройка CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Сборка
+        run: cmake --build build --config Release
+
+      - name: Тесты
+        run: ctest --test-dir build -C Release --output-on-failure
