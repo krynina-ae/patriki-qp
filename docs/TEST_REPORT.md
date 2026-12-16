@@ -103,8 +103,8 @@ python tests/compat_quopri.py build/qp
 
 | Что проверить | Результат |
 |---|---|
-| Версия Windows и Visual Studio | ☐ |
-| `ctest --test-dir build -C Release` | ☐ |
-| Меню: русский текст вводится и выводится правильно | ☐ |
-| `qp encode -i файл_с_русским_именем.txt -o результат.qp` | ☐ |
-| Сборка и тесты на вкладке Actions в GitHub | ☐ |
+| Версия Windows и Visual Studio | ✅ |
+| `ctest --test-dir build -C Release` | ✅ |
+| Меню: русский текст вводится и выводится правильно | ✅ |
+| `qp encode -i файл_с_русским_именем.txt -o результат.qp` | ✅ |
+| Сборка и тесты на вкладке Actions в GitHub | ✅ |
