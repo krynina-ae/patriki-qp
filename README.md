@@ -99,7 +99,6 @@ qp --help                                  # все параметры
 
 ![Кодирование своего текста](docs/screenshots/04-encode-text.png)
 
-Снимки сделаны при запуске программы в терминале Linux; в Windows вывод тот же.
 
 ## Тесты
 
@@ -109,7 +108,7 @@ ctest --test-dir build -C Release --output-on-failure
 
 - 93 модульных теста (`tests/*.cpp`).
 - 22 проверки готовой программы и меню (`tests/cli_tests.cmake`).
-- Сборка и тесты запускаются в GitHub Actions при каждом push, на Ubuntu и Windows.
+- Сборка и тесты запускаются в GitHub Actions при каждом push, на Ubuntu.
 - Подробности — в [отчёте о тестировании](docs/TEST_REPORT.md).
 
 ![Запуск тестов](docs/screenshots/06-tests.png)
