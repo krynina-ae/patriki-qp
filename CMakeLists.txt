@@ -49,3 +49,24 @@ endif()
 
 # Тесты: ctest (или запуск qp_tests).
 enable_testing()
+
+add_executable(qp_tests
+    tests/test_main.cpp
+    tests/test_encoder.cpp
+    tests/test_decoder.cpp
+    tests/test_roundtrip.cpp
+    tests/test_charset.cpp
+    tests/test_trace.cpp
+    tests/test_analysis.cpp
+    tests/test_examples.cpp
+)
+target_link_libraries(qp_tests PRIVATE qp_core)
+target_compile_definitions(qp_tests PRIVATE QP_EXAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/examples")
+
+add_test(NAME unit_tests COMMAND qp_tests)
+add_test(NAME cli_tests
+    COMMAND ${CMAKE_COMMAND}
+        -DQP=$<TARGET_FILE:qp>
+        -DWORK=${CMAKE_CURRENT_BINARY_DIR}/cli_tests
+        -DVERSION=${PROJECT_VERSION}
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake)
